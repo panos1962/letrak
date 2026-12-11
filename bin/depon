@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+[ -z "${LETRAK_BASEDIR}" ] &&
+export LETRAK_BASEDIR="/var/opt/letrak"
+
+progname="$(basename $0)"
+
+usage() {
+	echo "usage: ${progname}" >&2
+}
+
+errs=
+apo=
+eos=
+
+while getopts ":f:t:" opt
+do
+	case "${opt}" in
+	f)
+		apo="${OPTARG}"
+		;;
+	t)
+		eos="${OPTARG}"
+		;;
+	\:)
+		echo "${progname}: -${OPTARG}: missing option argument" >&2
+		errs=1
+		;;
+	\?)
+		echo "${progname}: -${OPTARG}: invalid option" >&2
+		errs=1
+		;;
+	esac
+done
+
+[ -z "${apo}" ] && apo="$(date +'%Y-%m-%d')"
+[ -z "${eos}" ] && eos="${apo}"
+
+awk \
+-v apo="${apo}" \
+-v eos="${eos}" \
+-f "${LETRAK_BASEDIR}/lib/std.awk" \
+-f "${LETRAK_BASEDIR}/lib/depon.awk"
