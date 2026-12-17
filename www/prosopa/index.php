@@ -197,9 +197,9 @@ document_body();
 
 			<div class="mazi">
 				<label for="peAdapo">Από</label>
-				<input id="peAdapo" class="peParousiaPedio pePedioUpdate">
+				<input id="peAdapo" class="peParousiaPedio pePedioUpdate" autocomplete="off">
 				<label for="peAdeos">Έως</label>
-				<input id="peAdeos" class="peParousiaPedio pePedioUpdate">
+				<input id="peAdeos" class="peParousiaPedio pePedioUpdate" autocomplete="off">
 			</div>
 		</div>
 	</div>
