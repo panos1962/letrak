@@ -24,6 +24,7 @@
 // @DESCRIPTION END
 //
 // @HISTORY BEGIN
+// Updated: 2026-12-22
 // Updated: 2025-07-11
 // Updated: 2025-01-16
 // Updated: 2025-01-14
@@ -210,7 +211,10 @@ deltio.filtraSetup = () => {
 	attr('for', 'imerominiaFiltro').
 	text(deltio.minima.filtraImerominiaLabel)).
 	append(deltio.filtraImerominiaDOM = $('<input>').
-	attr('id', 'imerominiaFiltro').
+	attr({
+		"id": "imerominiaFiltro",
+		"autocomplete": "off",
+	}).
 	addClass('filtraInput').
 	datepicker())).
 
@@ -223,7 +227,10 @@ deltio.filtraSetup = () => {
 	attr('for', 'eosFiltro').
 	text(deltio.minima.filtraEosLabel)).
 	append(deltio.filtraEosDOM = $('<input>').
-	attr('id', 'eosFiltro').
+	attr({
+		"id": "eosFiltro",
+		"autocomplete": "off",
+	}).
 	addClass('filtraInput').
 	datepicker())).
 
